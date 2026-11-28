@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF6EA" />
+  <!-- Que no aparezca en buscadores: es una sorpresa 🤫 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>🔒 Solo para ti</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+
+  <!-- Tipografías: Fredoka (redondeada) + Caveat (manuscrita para las polaroids) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior (solo durante las pruebas) -->
+  <header id="barra-superior" class="barra-superior" hidden>
+    <div class="progreso" aria-label="Progreso">
+      <div class="progreso__pista"><div class="progreso__relleno"></div></div>
+      <span class="progreso__texto">0/5 pruebas</span>
+    </div>
+    <button class="btn-pistas" type="button">🗝️ Mis pistas</button>
+  </header>
+
+  <!-- Aquí se pinta cada pantalla -->
+  <main id="app" class="app"></main>
+
+  <!-- Navegación flotante: atrás + volver al inicio -->
+  <nav class="nav-flotante" aria-label="Navegación">
+    <button id="btn-atras" class="btn-nav" type="button" aria-label="Volver a la pantalla anterior" hidden>← Atrás</button>
+    <button id="btn-inicio" class="btn-nav" type="button" aria-label="Volver al inicio" hidden>🏠 Inicio</button>
+  </nav>
+
+  <!-- Botón de música flotante -->
+  <button id="btn-musica" class="btn-musica apagado" type="button" aria-label="Activar música">🔈</button>
+
+  <!-- Confeti (ligero, ~6 KB) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Núcleo -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+
+  <!-- Pantallas -->
+  <script src="js/pantallas/acceso.js"></script>
+  <script src="js/pantallas/felicitacion.js"></script>
+  <script src="js/pantallas/recuerdo.js"></script>
+  <script src="js/pantallas/juego.js"></script>
+  <script src="js/pantallas/pista.js"></script>
+  <script src="js/pantallas/pistas.js"></script>
+  <script src="js/pantallas/llaves.js"></script>
+  <script src="js/pantallas/final.js"></script>
+
+  <!-- Juegos -->
+  <script src="js/juegos/memory.js"></script>
+  <script src="js/juegos/trivia.js"></script>
+  <script src="js/juegos/comecocos.js"></script>
+  <script src="js/juegos/diferencias.js"></script>
+  <script src="js/juegos/puzzle.js"></script>
+
+  <!-- Arranque -->
+  <script src="app.js"></script>
+</body>
+</html>
