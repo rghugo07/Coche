@@ -208,7 +208,13 @@
 
     /** Llamar SIEMPRE desde un toque del usuario (los móviles lo exigen) */
     function iniciar() {
-      if (silenciada || sonando) return;
+      if (silenciada) return;
+      // Si ya "sonaba" pero el móvil la bloqueó (sin toque previo), reintentamos
+      if (sonando) {
+        if (ctx) ctx.resume();
+        if (audio && !usandoSynth && audio.paused) audio.play().catch(() => {});
+        return;
+      }
       sonando = true;
       actualizarBoton();
       // Creamos el AudioContext dentro del gesto para que el móvil lo permita

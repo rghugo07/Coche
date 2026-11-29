@@ -173,6 +173,7 @@ body.con-barra .pantalla { padding-top: calc(var(--barra-alto) + 20px + env(safe
 }
 .btn-musica.apagado { opacity: 0.75; }
 body.en-acceso .btn-musica { display: none; } /* aún no suena y taparía el teclado */
+body.sin-musica .btn-musica { display: none; } /* durante las pruebas no hay música */
 
 /* Navegación flotante (abajo a la izquierda): ← Atrás · 🏠 Inicio */
 .nav-flotante {

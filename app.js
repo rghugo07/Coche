@@ -24,6 +24,8 @@
 
   /* Pantallas en las que se ve la barra de progreso + botón de pistas */
   const CON_BARRA = ['recuerdo', 'juego', 'pista'];
+  /* La música solo suena al principio (tras abrir la caja fuerte) y al final */
+  const CON_MUSICA = ['felicitacion', 'final'];
   const MAX_HISTORIAL = 40;
 
   /**
@@ -59,6 +61,7 @@
 
     actualizarBarra(nombre);
     actualizarNavegacion(nombre);
+    actualizarMusica(nombre);
     limpiarPantallaActual = pantalla.montar(contenedor, params) || null;
 
     // Animación de entrada
@@ -110,6 +113,18 @@
     btnInicio.hidden = enAcceso;
   }
 
+  /**
+   * Música: suena en la felicitación y en el final; en el resto se para
+   * y se oculta el botón 🔊. (Si ella la silencia, se respeta.)
+   */
+  function actualizarMusica(nombre) {
+    const conMusica = CON_MUSICA.includes(nombre);
+    document.body.classList.toggle('sin-musica', !conMusica);
+    // En la caja fuerte no la paramos: al acertar el PIN arranca justo antes de la felicitación
+    if (conMusica) musica.iniciar();
+    else if (nombre !== 'acceso') musica.parar();
+  }
+
   /** Barra superior: progreso X/5 + botón "Mis pistas" */
   function actualizarBarra(nombre) {
     const visible = CON_BARRA.includes(nombre);
@@ -144,11 +159,13 @@
     btnAtras.addEventListener('click', atras);
     btnInicio.addEventListener('click', preguntarInicio);
 
-    // Si recarga a mitad, la música vuelve con su primer toque
+    // Si recarga en una pantalla con música, vuelve a sonar con su primer toque
+    // (los móviles no dejan que suene sola sin tocar la pantalla)
     if (estado.inicio) {
       document.addEventListener('pointerdown', function unaVez(e) {
         document.removeEventListener('pointerdown', unaVez);
-        if (e.target !== btnMusica && e.target !== btnInicio) musica.iniciar();
+        const conMusica = CON_MUSICA.includes(storage.get().pantalla);
+        if (conMusica && e.target !== btnMusica && e.target !== btnInicio) musica.iniciar();
       });
     }
 

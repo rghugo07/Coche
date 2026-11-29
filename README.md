@@ -150,7 +150,9 @@ for f in *.jpg; do sips -Z 800 "$f"; done
 ## 🎵 Música
 - Pon tu canción en `assets/musica/cancion.mp3`.
 - Si no hay archivo, suena una **cajita de música** generada por el navegador (no hace falta nada).
-- Arranca al acertar el PIN (los móviles exigen un toque para sonar). Botón 🔊 abajo a la derecha para silenciar.
+- **Solo suena al principio y al final**: arranca al acertar el PIN y suena en la pantalla de felicitación; se para durante las pruebas, las pistas y las llaves, y vuelve en la pantalla final.
+- Mientras suena hay un botón 🔊 abajo a la derecha para silenciarla (si la silencia, no vuelve a sonar sola).
+- Para cambiar en qué pantallas suena: `CON_MUSICA` al principio de `app.js`.
 
 ---
 

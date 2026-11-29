@@ -4,7 +4,7 @@
    ===================================================================== */
 
 (function () {
-  const { el, foto, texto, confeti, musica, formatoTiempo, todasLasFotos } = CUMPLE.utils;
+  const { el, foto, texto, confeti, formatoTiempo, todasLasFotos } = CUMPLE.utils;
   const cfg = CUMPLE.config;
 
   function montar(cont) {
@@ -13,7 +13,7 @@
     const { inicio, fin } = s.get();
     const f = cfg.final;
 
-    musica.iniciar();
+    // (la música la arranca app.js al entrar en esta pantalla)
 
     const fotos = todasLasFotos();
     const collage = el('div', { class: 'collage-final' }, fotos.map((nombre, i) => {
