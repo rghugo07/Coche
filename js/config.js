@@ -16,7 +16,8 @@ CUMPLE.config = {
   nombre: 'MARIA',
   edad: 26,
   tuNombre: '[TU NOMBRE]',                 // firma de la pantalla final
-  lugarRegalo: '[LUGAR DEL REGALO]',       // dónde está aparcado el coche
+  lugarRegalo: 'Paseo de Pisones 31, Burgos', // dónde está aparcado el coche
+  mostrarMapa: true,                         // botón "Ver en el mapa" en la pantalla final
   sitioLlaves: 'el mueble de la entrada',  // dónde están las llaves (solo se dice al final)
 
   /* ---------------------------------------------------------------

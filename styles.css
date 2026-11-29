@@ -816,3 +816,6 @@ body.en-acceso .nav-flotante { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Botón "Ver en el mapa" (es un enlace con aspecto de botón) */
+.btn--mapa { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

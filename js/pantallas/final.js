@@ -60,6 +60,13 @@
         el('div', { class: 'final__emoji', 'aria-hidden': 'true' }, '🚗🎁'),
         el('h1', { class: 'titulo-grande brillo' }, f.titulo),
         el('p', { class: 'final__mensaje' }, texto(f.mensaje)),
+        // Botón para abrir la dirección del regalo en el mapa del móvil
+        cfg.mostrarMapa && cfg.lugarRegalo ? el('a', {
+          class: 'btn btn--secundario btn--mapa',
+          href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.lugarRegalo),
+          target: '_blank',
+          rel: 'noopener',
+        }, '📍 Ver en el mapa') : null,
         inicio ? el('p', { class: 'final__tiempo' }, [
           '⏱️ Lo has conseguido en ',
           el('strong', {}, formatoTiempo(fin - inicio)),
