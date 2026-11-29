@@ -762,31 +762,6 @@ body.en-acceso .nav-flotante { display: none; }
   font-size: 0.95rem;
 }
 .final__tiempo strong { color: var(--rosa-fuerte); }
-.video-hueco {
-  width: 100%;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--blanco);
-  padding: 8px;
-  box-shadow: var(--sombra);
-}
-.video-hueco video, .video-hueco img { width: 100%; border-radius: 14px; max-height: 70dvh; object-fit: cover; background: #000; }
-.video-hueco img { background: none; }
-.video-hueco__vacio {
-  aspect-ratio: 9 / 12;
-  border-radius: 14px;
-  border: 3px dashed var(--rosa);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--texto-suave);
-  padding: 20px;
-}
-.video-hueco__vacio span { font-size: 3rem; }
-.dedicatoria { font-family: var(--fuente-mano); font-size: 1.7rem; line-height: 1.2; }
-.firma { font-family: var(--fuente-mano); font-size: 1.6rem; color: var(--rosa-fuerte); align-self: flex-end; }
 
 .collage-final {
   display: grid;

@@ -1,6 +1,6 @@
 # 🎁 Cumpleaños sorpresa
 
-Web app sorpresa para un cumpleaños: caja fuerte con PIN, 5 pruebas con fotos vuestras, pistas para encontrar las llaves del coche y una pantalla final con vídeo, collage y confeti.
+Web app sorpresa para un cumpleaños: caja fuerte con PIN, 5 pruebas con fotos vuestras, pistas para encontrar las llaves del coche y una pantalla final con la dirección del regalo, collage y confeti.
 
 - HTML + CSS + JavaScript **sin build**: se sube tal cual a Vercel o Netlify.
 - Pensada para el **móvil** (se abre escaneando un QR).
@@ -28,7 +28,7 @@ COCHE/
 │   │   ├── pista.js        ← pista desbloqueada (con polaroid)
 │   │   ├── pistas.js       ← lista de todas las pistas (pantalla + ventana)
 │   │   ├── llaves.js       ← 4. dónde están las llaves
-│   │   └── final.js        ← 5. ¡Lo lograste! + vídeo + collage + tiempo
+│   │   └── final.js        ← 5. ¡Lo lograste! + mapa + collage + tiempo
 │   └── juegos/
 │       ├── memory.js       ← Juego 1: Memory con fotos
 │       ├── trivia.js       ← Juego 2: Preguntas sobre ella
@@ -37,8 +37,7 @@ COCHE/
 │       └── puzzle.js       ← Juego 5: Puzzle deslizante 3x3
 └── assets/
     ├── fotos/              ← 📸 tus fotos (ver abajo)
-    ├── musica/             ← cancion.mp3 (opcional)
-    └── video/              ← felicitacion.mp4 (opcional)
+    └── musica/             ← cancion.mp3 (opcional)
 ```
 
 ---
@@ -121,7 +120,6 @@ Todas van en **`assets/fotos/`**. Sustituye cada archivo por una foto vuestra **
 | `diferencias-editada.jpg` | La misma foto con 5 cambios hechos por ti |
 | `puzzle.jpg` | Puzzle deslizante — **tiene que ser cuadrada** (ej. 800×800) |
 | `foto16.jpg` … `foto25.jpg` | Solo en el collage final (lista `fotos.extra` en `config.js`) |
-| `yo-felicitandote.jpg` | *(opcional)* Tu foto en la pantalla final si no pones vídeo |
 
 La pantalla final muestra un **collage con todas** las fotos anteriores automáticamente.
 
@@ -149,12 +147,6 @@ for f in *.jpg; do sips -Z 800 "$f"; done
 
 ---
 
-## 🎬 Vídeo o foto tuya (pantalla final)
-- Vídeo: `assets/video/felicitacion.mp4` (MP4 H.264, vertical, < 30 MB idealmente).
-- Si no hay vídeo, se usa `assets/fotos/yo-felicitandote.jpg`.
-- Si no hay ninguno, se ve un recuadro "[Aquí irá mi vídeo…]".
-- Rutas configurables en `js/config.js → final`.
-
 ## 🎵 Música
 - Pon tu canción en `assets/musica/cancion.mp3`.
 - Si no hay archivo, suena una **cajita de música** generada por el navegador (no hace falta nada).
@@ -170,9 +162,9 @@ for f in *.jpg; do sips -Z 800 "$f"; done
 ```js
 nombre: 'MARIA',
 edad: 26,
-tuNombre: '[TU NOMBRE]',
-lugarRegalo: '[LUGAR DEL REGALO]',
-sitioLlaves: '[SITIO DE LAS LLAVES]',
+lugarRegalo: 'Paseo de Pisones 31, Burgos',
+mostrarMapa: true,   // botón "Ver en el mapa" en la pantalla final
+sitioLlaves: 'el mueble de la entrada',
 ```
 Estos valores se pueden usar en cualquier texto como `{nombre}`, `{edad}`, `{lugarRegalo}` o `{sitioLlaves}`.
 
@@ -209,7 +201,6 @@ trivia: [
 ### Otros ajustes
 - `fallosParaAyuda: 2` → fallos tras los que aparece **💡 Dame una pista**.
 - `comecocos` → vidas, velocidades y a los cuántos segundos se duermen los fantasmas.
-- `final.dedicatoria` → tu mensaje en la pantalla final.
 
 ### Qué hace "Dame una pista" en cada juego
 | Juego | Cuenta como fallo | Ayuda |
@@ -228,6 +219,6 @@ trivia: [
 2. **¡Feliz cumpleaños!** (collage) → "¿Aceptas el reto?"
 3. Para cada uno de los 5 juegos: **foto recuerdo → juego → pista desbloqueada**
 4. **Todas las pistas** → **Las llaves** → "Ya las tengo"
-5. **Final**: mensaje, vídeo, collage, confeti y tiempo total
+5. **Final**: dirección del regalo con botón de mapa, collage, confeti y tiempo total
 
 El tiempo cuenta desde que acierta el PIN hasta que pulsa "Ya las tengo".

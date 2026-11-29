@@ -15,7 +15,6 @@ CUMPLE.config = {
      --------------------------------------------------------------- */
   nombre: 'MARIA',
   edad: 26,
-  tuNombre: '[TU NOMBRE]',                 // firma de la pantalla final
   lugarRegalo: 'Paseo de Pisones 31, Burgos', // dónde está aparcado el coche
   mostrarMapa: true,                         // botón "Ver en el mapa" en la pantalla final
   sitioLlaves: 'el mueble de la entrada',  // dónde están las llaves (solo se dice al final)
@@ -207,9 +206,5 @@ CUMPLE.config = {
   final: {
     titulo: '¡Lo lograste!',
     mensaje: 'Tu regalo te espera en {lugarRegalo}. Ve a por él 🚗🎁',
-    dedicatoria: '[ESCRIBE AQUÍ UNA DEDICATORIA BONITA. Feliz cumpleaños, mi vida. Te quiero muchísimo.]',
-    // Vídeo tuyo felicitándola (opcional). Si no existe, se usa la foto.
-    video: 'assets/video/felicitacion.mp4',
-    fotoTuya: 'assets/fotos/yo-felicitandote.jpg',
   },
 };

@@ -1,1 +1,0 @@
-Pon aquí tu vídeo como felicitacion.mp4 (opcional). Si no hay, se usa assets/fotos/yo-felicitandote.jpg.
