@@ -93,8 +93,8 @@ CUMPLE.config = {
     },
     {
       id: 'trivia',
-      titulo: 'Prueba 2 · ¿Cuánto sabes de ti?',
-      instrucciones: '5 preguntas sobre ti. Si fallas, lo vuelves a intentar (no hay prisa).',
+      titulo: 'Prueba 2 · Trivia de comida y viajes',
+      instrucciones: '5 preguntas de nutrición, comida y viajes. Esto es lo tuyo 😏 Si fallas, lo vuelves a intentar.',
       recuerdoTexto: 'Este día me di cuenta de que lo sabía todo de ti…',
       pista: 'No está en ningún bolsillo. Piensa en un rincón donde el metal descansa tranquilo.',
     },
@@ -130,29 +130,29 @@ CUMPLE.config = {
      --------------------------------------------------------------- */
   trivia: [
     {
-      pregunta: '[PREGUNTA 1 — ej. ¿Dónde fue nuestra primera cita?]',
-      opciones: ['[RESPUESTA CORRECTA]', '[OPCIÓN B]', '[OPCIÓN C]', '[OPCIÓN D]'],
-      correcta: 0,
-    },
-    {
-      pregunta: '[PREGUNTA 2 — ej. ¿Cuál es tu comida favorita?]',
-      opciones: ['[OPCIÓN A]', '[RESPUESTA CORRECTA]', '[OPCIÓN C]', '[OPCIÓN D]'],
+      pregunta: '¿Cuál de estos alimentos NO contiene gluten de forma natural?',
+      opciones: ['Avena', 'Arroz', 'Centeno', 'Cebada'],
       correcta: 1,
     },
     {
-      pregunta: '[PREGUNTA 3 — ej. ¿Qué canción es "nuestra canción"?]',
-      opciones: ['[OPCIÓN A]', '[OPCIÓN B]', '[RESPUESTA CORRECTA]', '[OPCIÓN D]'],
-      correcta: 2,
+      pregunta: 'Vamos con nutrición. ¿Cuál de estos alimentos tiene mayor cantidad de vitamina C por cada 100 gramos?',
+      opciones: ['Kiwi', 'Pimiento rojo', 'Naranja', 'Fresa'],
+      correcta: 1,
     },
     {
-      pregunta: '[PREGUNTA 4 — ej. ¿A qué sitio quieres viajar sí o sí?]',
-      opciones: ['[OPCIÓN A]', '[OPCIÓN B]', '[OPCIÓN C]', '[RESPUESTA CORRECTA]'],
-      correcta: 3,
+      pregunta: 'Estás en India y te sirven un plato llamado Dal. ¿Cuál es su ingrediente principal?',
+      opciones: ['Garbanzos', 'Lentejas', 'Arroz', 'Berenjena'],
+      correcta: 1,
     },
     {
-      pregunta: '[PREGUNTA 5 — ej. ¿Qué es lo primero que te dije?]',
-      opciones: ['[RESPUESTA CORRECTA]', '[OPCIÓN B]', '[OPCIÓN C]', '[OPCIÓN D]'],
+      pregunta: 'En México te ofrecen un auténtico guacamole. ¿Qué ingrediente es imprescindible en su elaboración tradicional?',
+      opciones: ['Aguacate', 'Calabacín', 'Pepino', 'Mango'],
       correcta: 0,
+    },
+    {
+      pregunta: 'Pregunta de cultura europea. ¿En qué ciudad se encuentra el famoso Parlamento situado a orillas del Danubio?',
+      opciones: ['Praga', 'Viena', 'Budapest', 'Bratislava'],
+      correcta: 2,
     },
   ],
   triviaMensajesError: [
